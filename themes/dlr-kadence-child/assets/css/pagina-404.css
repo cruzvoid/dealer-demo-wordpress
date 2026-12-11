@@ -1,0 +1,64 @@
+/*
+ * pagina-404.css — Página 404, con el mensaje especial de /autos/*: tarjeta blanca
+ * centrada con el estilo de las páginas genéricas (task-024).
+ * Solo se carga en el 404 (Tech Spec 10.7 y 10.8).
+ */
+
+/* El espacio vertical lo da .dlr-404, no el margen de Kadence. */
+.error404 .content-area {
+  margin-block: 0;
+}
+
+.dlr-404 {
+  max-width: calc(640px + 2 * var(--dlr-margen-lateral));
+  padding-block: 32px 64px;
+  text-align: center;
+}
+
+.dlr-404__tarjeta {
+  padding: 20px;
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-tarjeta);
+  background: var(--dlr-color-superficie);
+}
+
+.dlr-404__titulo {
+  margin: 0 0 var(--dlr-espacio-m);
+  color: var(--dlr-color-texto);
+  font-size: var(--dlr-texto-titulo);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.15;
+  letter-spacing: var(--dlr-tracking-titulo);
+}
+
+.dlr-404__texto {
+  margin: 0 0 var(--dlr-espacio-l);
+  color: var(--dlr-color-texto-secundario);
+}
+
+.dlr-404__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--dlr-espacio-m);
+}
+
+@media (min-width: 640px) {
+  .dlr-404 {
+    padding-block: 56px 88px;
+  }
+
+  .dlr-404__tarjeta {
+    padding: 24px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-404 {
+    padding-block: 72px 104px;
+  }
+
+  .dlr-404__tarjeta {
+    padding: 28px 32px;
+  }
+}

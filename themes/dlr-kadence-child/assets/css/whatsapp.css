@@ -1,0 +1,107 @@
+/*
+ * whatsapp.css — Botones de WhatsApp: encabezado (y 404), flotante y ficha. Marcado de
+ * [dlr_whatsapp_boton variante="..."] (plugin). Se carga en todo el sitio.
+ *
+ * Botones con texto (encabezado, ficha, 404): acento con texto blanco (4.97:1). Flotante:
+ * verde de WhatsApp oscuro (--dlr-color-whatsapp): con #25D366 el ícono blanco no cumple 3:1.
+ */
+
+.dlr-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dlr-espacio-s);
+  min-height: 44px; /* Área táctil mínima. */
+  padding: 0.625rem 1.5rem;
+  border: 1px solid var(--dlr-color-acento);
+  border-radius: var(--dlr-radio-boton);
+  background: var(--dlr-color-acento);
+  color: var(--dlr-color-sobre-acento);
+  font: inherit;
+  font-size: var(--dlr-texto-m);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--dlr-transicion), border-color var(--dlr-transicion);
+}
+
+.dlr-whatsapp:hover,
+.dlr-whatsapp:focus-visible {
+  border-color: var(--dlr-color-acento-hover);
+  background: var(--dlr-color-acento-hover);
+  color: var(--dlr-color-sobre-acento);
+}
+
+.dlr-whatsapp .dlr-icono {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Encabezado: compacto; en móvil solo "WhatsApp" (el nombre accesible lo conserva). */
+.dlr-whatsapp--header {
+  padding-inline: 1rem;
+  font-size: var(--dlr-texto-s);
+}
+
+.dlr-whatsapp--header .dlr-whatsapp__texto-largo {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .dlr-whatsapp--header .dlr-whatsapp__texto-largo {
+    display: inline;
+  }
+}
+
+/* Flotante: 56px (móvil y tablet) o 60px (desktop), esquina inferior derecha, fuera de la
+   barra del navegador móvil. El espacio que deja libre al final del pie está en base.css. */
+.dlr-whatsapp--flotante {
+  --dlr-flotante-tamano: 56px;
+  --dlr-flotante-distancia: 1rem;
+
+  position: fixed;
+  z-index: var(--dlr-capa-flotante);
+  right: calc(var(--dlr-flotante-distancia) + env(safe-area-inset-right));
+  bottom: calc(var(--dlr-flotante-distancia) + env(safe-area-inset-bottom));
+  width: var(--dlr-flotante-tamano);
+  height: var(--dlr-flotante-tamano);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dlr-color-whatsapp);
+  box-shadow: var(--dlr-sombra-flotante);
+  transition: transform var(--dlr-transicion);
+}
+
+.dlr-whatsapp--flotante:hover,
+.dlr-whatsapp--flotante:focus-visible {
+  background: var(--dlr-color-whatsapp);
+  transform: scale(1.08);
+}
+
+.dlr-whatsapp--flotante .dlr-icono {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+@media (min-width: 640px) {
+  .dlr-whatsapp--flotante {
+    --dlr-flotante-distancia: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-whatsapp--flotante {
+    --dlr-flotante-tamano: 60px;
+    --dlr-flotante-distancia: 1.75rem;
+  }
+}
+
+/* Ficha: botón amplio a todo el ancho del resumen, bajo el precio (task-026). El
+   flotante también se ve en la ficha. */
+.dlr-whatsapp--ficha {
+  min-height: 52px;
+  padding: 0.875rem 1rem;
+  font-size: var(--dlr-texto-base);
+}

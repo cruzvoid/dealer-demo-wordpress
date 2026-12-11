@@ -1,0 +1,13 @@
+.env
+vendor/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+*.sql
+*.zip
+tasks/diseno/
+
+# Dumps locales (solo la carpeta vacía va en git)
+/backups/*
+!/backups/.gitkeep

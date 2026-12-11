@@ -1,0 +1,474 @@
+/*
+ * catalogo.css — Portada: presentación, título, filtro, cuadrícula de tarjetas, estado
+ * vacío y paginación (diseño aprobado, task-025). Solo se carga en la portada (Tech Spec
+ * 10.7 y 10.8). Valores en variables de base.css; breakpoints 640 y 1024px.
+ */
+
+/* Portada */
+
+/* El espacio vertical lo da la portada, no el margen de Kadence. */
+.home .content-area {
+  margin-block: 0;
+}
+
+.dlr-portada {
+  padding-block: 32px 64px;
+}
+
+.dlr-presentacion {
+  margin-bottom: var(--dlr-espacio-l);
+  color: var(--dlr-color-texto-secundario);
+  font-size: var(--dlr-texto-base);
+  line-height: 1.65;
+}
+
+.dlr-presentacion > :first-child {
+  margin-top: 0;
+}
+
+.dlr-presentacion > :last-child {
+  margin-bottom: 0;
+}
+
+/* "Inventario": <h2> con el aspecto del título principal (el <h1> es el nombre del sitio). */
+.dlr-catalogo__titulo {
+  margin: 0 0 18px;
+  color: var(--dlr-color-texto);
+  font-size: var(--dlr-texto-titulo-pagina);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.1;
+  letter-spacing: var(--dlr-tracking-titulo);
+}
+
+@media (min-width: 640px) {
+  .dlr-portada {
+    padding-block: 56px 88px;
+  }
+
+  .dlr-catalogo__titulo {
+    margin-bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-portada {
+    padding-block: 72px 104px;
+  }
+
+  .dlr-catalogo__titulo {
+    margin-bottom: 28px;
+  }
+}
+
+/* Filtro: caja blanca con selects sobre fondo claro, ícono a la izquierda y chevron. */
+
+.dlr-filtro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-contenedor);
+  background: var(--dlr-color-superficie);
+}
+
+.dlr-filtro__campo {
+  position: relative;
+}
+
+.dlr-filtro__campo .dlr-icono {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--dlr-color-acento);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.dlr-filtro__campo .dlr-icono--chevron-abajo {
+  right: 14px;
+  left: auto;
+  width: 16px;
+  height: 16px;
+  color: var(--dlr-color-texto);
+}
+
+.dlr-filtro__select {
+  width: 100%;
+  min-height: var(--dlr-area-tactil);
+  margin: 0;
+  padding: 14px 40px 14px 42px;
+  border: 0;
+  border-radius: var(--dlr-radio-campo);
+  background: var(--dlr-color-fondo);
+  color: var(--dlr-color-texto);
+  font: inherit;
+  font-size: var(--dlr-texto-base); /* 16px en móvil: iOS no hace zoom al enfocar. */
+  line-height: 1.2;
+  cursor: pointer;
+  appearance: none;
+}
+
+.dlr-filtro__select:hover {
+  background: var(--dlr-color-borde);
+}
+
+/* Con JavaScript el formulario se envía al cambiar un <select> (catalogo.js). */
+.dlr-filtro--js .dlr-filtro__enviar {
+  display: none;
+}
+
+.dlr-filtro__limpiar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dlr-area-tactil);
+  padding: 0 14px;
+  color: var(--dlr-color-texto-secundario);
+  font-size: var(--dlr-texto-m);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dlr-filtro__limpiar:hover {
+  color: var(--dlr-color-texto);
+}
+
+/* Tablet: 2 columnas; el tercer select (kilometraje) y los botones, a todo el ancho. */
+@media (min-width: 640px) {
+  .dlr-filtro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .dlr-filtro__select {
+    padding-block: 13px;
+    font-size: var(--dlr-texto-m);
+  }
+
+  .dlr-filtro__campo:nth-child(3),
+  .dlr-filtro__enviar,
+  .dlr-filtro__limpiar {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop: en línea, con el ancho del contenido. */
+@media (min-width: 1024px) {
+  .dlr-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .dlr-filtro__campo {
+    width: 220px;
+  }
+
+  .dlr-filtro__campo:first-child {
+    width: 250px;
+  }
+}
+
+/* Cuadrícula: 1 columna < 640px, 2 de 640 a 1023px, 3 ≥ 1024px (Tech Spec 10.8). */
+
+.dlr-cuadricula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (min-width: 640px) {
+  .dlr-cuadricula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-cuadricula {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+}
+
+/* Tarjeta: toda clicable con el ::after del enlace del título. */
+
+.dlr-tarjeta {
+  --dlr-tarjeta-padding: 16px 16px 14px;
+  --dlr-tarjeta-flecha: 44px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-tarjeta);
+  background: var(--dlr-color-superficie);
+  color: var(--dlr-color-texto);
+  transition: box-shadow var(--dlr-transicion-lenta), transform var(--dlr-transicion-lenta);
+}
+
+.dlr-tarjeta__imagen {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--dlr-color-borde); /* Se ve si el vehículo no tiene foto. */
+}
+
+.dlr-tarjeta__imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dlr-tarjeta__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--dlr-tarjeta-padding);
+}
+
+.dlr-tarjeta__titulo {
+  margin: 0;
+  font-size: var(--dlr-texto-xl);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.dlr-tarjeta__enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dlr-tarjeta__enlace:hover {
+  color: inherit;
+}
+
+.dlr-tarjeta__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* El foco del enlace se muestra en toda la tarjeta. */
+.dlr-tarjeta__enlace:focus-visible {
+  outline: none;
+}
+
+.dlr-tarjeta:focus-within {
+  outline: var(--dlr-foco);
+  outline-offset: 3px;
+}
+
+.dlr-tarjeta__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlr-tarjeta__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto; /* Alinea el precio al fondo aunque los nombres ocupen 1 o 2 líneas. */
+  padding-top: 12px;
+  border-top: 1px solid var(--dlr-color-borde);
+}
+
+.dlr-tarjeta__precio {
+  margin: 0;
+  font-size: var(--dlr-texto-2xl);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.2;
+  letter-spacing: var(--dlr-tracking-cifra);
+}
+
+.dlr-tarjeta__moneda {
+  color: var(--dlr-color-texto-terciario);
+  font-size: var(--dlr-texto-2xs);
+  font-weight: var(--dlr-peso-medio);
+  letter-spacing: 0;
+}
+
+.dlr-tarjeta__flecha {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--dlr-tarjeta-flecha);
+  height: var(--dlr-tarjeta-flecha);
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--dlr-color-acento);
+  color: var(--dlr-color-sobre-acento);
+}
+
+.dlr-tarjeta__flecha .dlr-icono {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 640px) {
+  .dlr-tarjeta {
+    --dlr-tarjeta-padding: 18px 18px 16px;
+    --dlr-tarjeta-flecha: 36px;
+  }
+
+  .dlr-tarjeta__flecha .dlr-icono {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-tarjeta {
+    --dlr-tarjeta-padding: 20px 20px 18px;
+  }
+
+  .dlr-tarjeta__cuerpo {
+    gap: 14px;
+  }
+
+  .dlr-tarjeta__titulo {
+    font-size: var(--dlr-texto-titulo-tarjeta);
+  }
+
+  .dlr-tarjeta__pie {
+    padding-top: 14px;
+  }
+
+  .dlr-tarjeta__precio {
+    font-size: var(--dlr-texto-precio-tarjeta);
+  }
+}
+
+/* Elevación al pasar el cursor, solo con puntero fino y sin "reducir movimiento". */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dlr-tarjeta:hover {
+    box-shadow: var(--dlr-sombra-tarjeta);
+    transform: translateY(-3px);
+  }
+}
+
+/* Estado vacío */
+
+.dlr-vacio {
+  margin-top: 24px;
+  padding: var(--dlr-espacio-l) var(--dlr-espacio-m);
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-tarjeta);
+  background: var(--dlr-color-superficie);
+  text-align: center;
+}
+
+.dlr-vacio__texto {
+  margin: 0 0 var(--dlr-espacio-m);
+  color: var(--dlr-color-texto-secundario);
+  font-size: var(--dlr-texto-m);
+}
+
+@media (min-width: 640px) {
+  .dlr-vacio {
+    margin-top: 32px;
+    padding-block: var(--dlr-espacio-xl);
+  }
+}
+
+/* Paginación (marcado de paginate_links(): .page-numbers, .current, .dots) */
+
+.dlr-paginacion {
+  margin-top: 40px;
+}
+
+.dlr-paginacion__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--dlr-espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlr-paginacion .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: var(--dlr-area-tactil);
+  min-height: var(--dlr-area-tactil);
+  padding: 0 0.875rem;
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-pildora);
+  background: var(--dlr-color-superficie);
+  color: var(--dlr-color-texto);
+  font-size: var(--dlr-texto-m);
+  font-weight: var(--dlr-peso-medio);
+  text-decoration: none;
+  transition: border-color var(--dlr-transicion), background-color var(--dlr-transicion), color var(--dlr-transicion);
+}
+
+.dlr-paginacion a.page-numbers:hover {
+  border-color: var(--dlr-color-acento-hover);
+  background: var(--dlr-color-acento-hover);
+  color: var(--dlr-color-sobre-acento);
+}
+
+.dlr-paginacion .page-numbers.current {
+  border-color: var(--dlr-color-acento);
+  background: var(--dlr-color-acento);
+  color: var(--dlr-color-sobre-acento);
+  font-weight: var(--dlr-peso-fuerte);
+}
+
+.dlr-paginacion .page-numbers.dots {
+  min-width: auto;
+  padding: 0 0.25rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+/* En móvil, "Anterior" y "Siguiente" ocupan su propia fila sobre los números. */
+.dlr-paginacion__elemento:has(.prev),
+.dlr-paginacion__elemento:has(.next) {
+  flex-basis: calc(50% - var(--dlr-espacio-s));
+}
+
+.dlr-paginacion .prev,
+.dlr-paginacion .next {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .dlr-paginacion__elemento:has(.prev),
+  .dlr-paginacion__elemento:has(.next) {
+    flex-basis: auto;
+  }
+
+  .dlr-paginacion .prev,
+  .dlr-paginacion .next {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-paginacion {
+    margin-top: 56px;
+  }
+}

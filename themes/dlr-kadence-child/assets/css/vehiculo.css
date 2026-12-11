@@ -1,0 +1,636 @@
+/*
+ * vehiculo.css — Ficha del vehículo (diseño aprobado, task-026): volver, galería, resumen
+ * con precio y WhatsApp, especificaciones, descripción y equipamiento. Solo se carga en
+ * /autos/* (Tech Spec 10.7 y 10.8). Valores en variables de base.css; breakpoints 640 y
+ * 1024px.
+ *
+ * Layout: desktop, galería (1.7fr) y a su lado el resumen y las especificaciones (1fr);
+ * tablet, galería a todo el ancho y debajo resumen y especificaciones en 2 columnas;
+ * móvil, todo apilado.
+ */
+
+/* Ficha */
+
+/* El espacio vertical lo da la ficha, no el margen de Kadence. */
+.single-vehiculo .content-area {
+  margin-block: 0;
+}
+
+.dlr-vehiculo {
+  --dlr-ficha-separacion: 16px;
+  --dlr-ficha-tarjeta-padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--dlr-ficha-separacion);
+  padding-block: 16px 64px;
+  color: var(--dlr-color-texto);
+}
+
+@media (min-width: 640px) {
+  .dlr-vehiculo {
+    --dlr-ficha-separacion: 20px;
+    --dlr-ficha-tarjeta-padding: 24px 28px;
+
+    padding-block: 32px 88px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo {
+    --dlr-ficha-separacion: 24px;
+    --dlr-ficha-tarjeta-padding: 28px 32px;
+
+    padding-block: 40px 104px;
+  }
+}
+
+/* Volver al catálogo: píldora blanca con borde. */
+.dlr-vehiculo__volver {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--dlr-espacio-s);
+  min-height: var(--dlr-area-tactil);
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-pildora);
+  background: var(--dlr-color-superficie);
+  color: var(--dlr-color-texto);
+  font-size: var(--dlr-texto-s);
+  text-decoration: none;
+  transition: background-color var(--dlr-transicion), color var(--dlr-transicion);
+}
+
+.dlr-vehiculo__volver .dlr-icono {
+  width: 16px;
+  height: 16px;
+}
+
+.dlr-vehiculo__volver:hover {
+  border-color: var(--dlr-color-acento-hover);
+  background: var(--dlr-color-acento-hover);
+  color: var(--dlr-color-sobre-acento);
+}
+
+/* Galería + lateral. */
+.dlr-vehiculo__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dlr-ficha-separacion);
+}
+
+.dlr-vehiculo__lateral {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--dlr-ficha-separacion);
+}
+
+@media (min-width: 640px) {
+  .dlr-vehiculo__lateral {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo__principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dlr-vehiculo__lateral {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Tarjeta blanca: resumen, especificaciones, descripción y equipamiento. */
+.dlr-vehiculo__tarjeta {
+  padding: var(--dlr-ficha-tarjeta-padding);
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-tarjeta);
+  background: var(--dlr-color-superficie);
+}
+
+/* Galería: foto principal con proporción reservada (sin saltos al cambiar). Varias
+   fotos: tira con scroll-snap, usable sin JavaScript y con el dedo. */
+
+.dlr-galeria {
+  --dlr-galeria-proporcion: 4 / 3;
+  --dlr-galeria-radio: var(--dlr-radio-contenedor);
+  --dlr-galeria-margen: 10px;
+  --dlr-miniatura-ancho: 76px;
+
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .dlr-galeria {
+    --dlr-galeria-proporcion: 16 / 10;
+    --dlr-galeria-radio: var(--dlr-radio-tarjeta);
+    --dlr-galeria-margen: 16px;
+    --dlr-miniatura-ancho: 104px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-galeria {
+    --dlr-galeria-proporcion: 4 / 3;
+    --dlr-miniatura-ancho: 120px;
+  }
+}
+
+.dlr-galeria__principal {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--dlr-galeria-proporcion);
+  border-radius: var(--dlr-galeria-radio);
+  background: var(--dlr-color-borde);
+}
+
+.dlr-galeria__principal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dlr-galeria__pista {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+
+.dlr-galeria__pista:focus-visible {
+  outline-offset: -4px;
+}
+
+.dlr-galeria__diapositiva {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Con JavaScript hay flechas y miniaturas: la barra de scroll sobra. */
+.dlr-galeria--js .dlr-galeria__pista {
+  scrollbar-width: none;
+}
+
+.dlr-galeria--js .dlr-galeria__pista::-webkit-scrollbar {
+  display: none;
+}
+
+.dlr-galeria__flecha {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dlr-area-tactil);
+  height: var(--dlr-area-tactil);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dlr-color-control);
+  color: var(--dlr-color-texto);
+  box-shadow: var(--dlr-sombra-control);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity var(--dlr-transicion), background-color var(--dlr-transicion);
+}
+
+.dlr-galeria__flecha svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dlr-galeria__flecha:hover {
+  background: var(--dlr-color-superficie);
+  color: var(--dlr-color-texto);
+}
+
+.dlr-galeria__flecha:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dlr-galeria__flecha[hidden],
+.dlr-galeria__contador[hidden],
+.dlr-galeria__miniaturas[hidden] {
+  display: none;
+}
+
+.dlr-galeria__flecha--anterior {
+  left: var(--dlr-galeria-margen);
+}
+
+.dlr-galeria__flecha--siguiente {
+  right: var(--dlr-galeria-margen);
+}
+
+.dlr-galeria__contador {
+  position: absolute;
+  right: var(--dlr-galeria-margen);
+  bottom: var(--dlr-galeria-margen);
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: var(--dlr-radio-pildora);
+  background: var(--dlr-color-velo);
+  color: var(--dlr-color-sobre-acento);
+  font-size: var(--dlr-texto-2xs);
+  font-weight: var(--dlr-peso-fuerte);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .dlr-galeria__contador {
+    padding: 6px 12px;
+    font-size: var(--dlr-texto-xs);
+  }
+}
+
+/* Miniaturas: tira con scroll-snap; la activa con opacidad completa. */
+
+.dlr-galeria__miniaturas {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 4px; /* Deja ver el contorno de foco. */
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.dlr-galeria__miniaturas li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.dlr-galeria__miniatura {
+  display: block;
+  width: var(--dlr-miniatura-ancho);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--dlr-radio-campo);
+  background: var(--dlr-color-borde);
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity var(--dlr-transicion);
+}
+
+.dlr-galeria__miniatura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.dlr-galeria__miniatura:hover,
+.dlr-galeria__miniatura--activa {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .dlr-galeria__miniaturas {
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .dlr-galeria__miniatura {
+    border-radius: var(--dlr-radio-boton);
+  }
+}
+
+/* Resumen: título, chips, precio y WhatsApp. */
+
+.dlr-vehiculo__resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dlr-vehiculo__titulo {
+  margin: 0;
+  font-size: var(--dlr-texto-titulo-ficha);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.1;
+  letter-spacing: var(--dlr-tracking-titulo);
+}
+
+.dlr-vehiculo__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlr-vehiculo__chips .dlr-chip {
+  padding: 6px 10px;
+}
+
+.dlr-vehiculo__precio {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dlr-color-borde);
+}
+
+.dlr-vehiculo__precio-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--dlr-color-acento);
+  font-size: var(--dlr-texto-2xs);
+  font-weight: var(--dlr-peso-fuerte);
+  letter-spacing: var(--dlr-tracking-etiqueta);
+  text-transform: uppercase;
+}
+
+.dlr-vehiculo__precio-etiqueta .dlr-icono {
+  width: 14px;
+  height: 14px;
+}
+
+.dlr-vehiculo__precio-valor {
+  margin: 0;
+  font-size: var(--dlr-texto-precio-ficha);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.15;
+  letter-spacing: var(--dlr-tracking-cifra);
+}
+
+.dlr-vehiculo__moneda {
+  color: var(--dlr-color-texto-terciario);
+  font-size: var(--dlr-texto-xs);
+  font-weight: var(--dlr-peso-medio);
+  letter-spacing: 0;
+}
+
+.dlr-vehiculo__cta .dlr-whatsapp {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .dlr-vehiculo__resumen {
+    gap: 16px;
+  }
+
+  .dlr-vehiculo__chips .dlr-chip {
+    padding: 6px 12px;
+    font-size: var(--dlr-texto-s);
+  }
+
+  .dlr-vehiculo__chips .dlr-chip .dlr-icono {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dlr-vehiculo__precio {
+    padding-top: 16px;
+  }
+
+  .dlr-vehiculo__moneda {
+    font-size: var(--dlr-texto-s);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo__resumen {
+    gap: 18px;
+    padding: 28px;
+  }
+
+  .dlr-vehiculo__precio {
+    padding-top: 18px;
+  }
+}
+
+/* Secciones */
+
+.dlr-vehiculo__seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dlr-vehiculo__subtitulo {
+  margin: 0;
+  font-size: var(--dlr-texto-subtitulo-ficha);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* "Especificaciones": más chico y pegado a su lista, como en el diseño. */
+.dlr-vehiculo__subtitulo--chico {
+  margin: 12px 0 4px;
+  font-size: var(--dlr-texto-l);
+  letter-spacing: 0;
+}
+
+@media (min-width: 640px) {
+  .dlr-vehiculo__seccion {
+    gap: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo__seccion {
+    gap: 16px;
+  }
+}
+
+/* Especificaciones: filas con ícono, etiqueta y valor. */
+
+.dlr-vehiculo__especificaciones.dlr-vehiculo__tarjeta {
+  padding-block: 8px 12px;
+}
+
+.dlr-especificaciones {
+  margin: 0;
+}
+
+.dlr-especificaciones__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--dlr-color-borde);
+  font-size: var(--dlr-texto-s);
+}
+
+.dlr-especificaciones__fila:last-child {
+  border-bottom: 0;
+}
+
+.dlr-especificaciones__fila dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dlr-color-texto-secundario);
+}
+
+.dlr-especificaciones__icono {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--dlr-radio-campo);
+  background: var(--dlr-color-fondo);
+  color: var(--dlr-color-acento);
+}
+
+.dlr-especificaciones__icono .dlr-icono {
+  width: 16px;
+  height: 16px;
+}
+
+.dlr-especificaciones__fila dd {
+  margin: 0;
+  font-weight: var(--dlr-peso-fuerte);
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo__especificaciones.dlr-vehiculo__tarjeta {
+    padding: 12px 28px 16px;
+  }
+
+  .dlr-especificaciones__fila {
+    padding-block: 12px;
+    font-size: var(--dlr-texto-m);
+  }
+
+  .dlr-especificaciones__fila dt {
+    gap: 12px;
+  }
+
+  .dlr-especificaciones__icono {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dlr-especificaciones__icono .dlr-icono {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Equipamiento: 1 / 2 / 3 columnas, cada elemento con una palomita en círculo de acento. */
+
+.dlr-equipamiento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlr-equipamiento__elemento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--dlr-radio-boton);
+  background: var(--dlr-color-fondo);
+  font-size: var(--dlr-texto-m);
+  line-height: 1.35;
+}
+
+.dlr-equipamiento__marca {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--dlr-color-acento);
+  color: var(--dlr-color-sobre-acento);
+}
+
+.dlr-equipamiento__marca .dlr-icono {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+
+@media (min-width: 640px) {
+  .dlr-equipamiento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dlr-equipamiento__elemento {
+    padding-block: 13px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-equipamiento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .dlr-equipamiento__elemento {
+    padding: 14px 16px;
+  }
+}
+
+/* Descripción: texto del administrador (Gutenberg), con ancho de lectura. */
+
+.dlr-vehiculo__descripcion {
+  max-width: var(--dlr-ancho-lectura);
+  color: var(--dlr-color-texto-cuerpo);
+  font-size: var(--dlr-texto-m);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.dlr-vehiculo__descripcion > * {
+  margin-block: 0 10px;
+}
+
+.dlr-vehiculo__descripcion > :last-child {
+  margin-bottom: 0;
+}
+
+.dlr-vehiculo__descripcion strong {
+  color: var(--dlr-color-texto);
+  font-weight: var(--dlr-peso-fuerte);
+}
+
+@media (min-width: 640px) {
+  .dlr-vehiculo__descripcion {
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-vehiculo__descripcion {
+    font-size: var(--dlr-texto-base);
+  }
+
+  .dlr-vehiculo__descripcion > * {
+    margin-bottom: 12px;
+  }
+}

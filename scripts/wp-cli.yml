@@ -1,0 +1,3 @@
+# Configuración de WP-CLI para scripts/setup-local.sh (contenedor wpcli).
+apache_modules:
+  - mod_rewrite

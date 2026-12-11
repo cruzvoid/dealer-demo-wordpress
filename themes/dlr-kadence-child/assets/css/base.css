@@ -1,0 +1,666 @@
+/*
+ * base.css — Variables, utilidades y piezas presentes en todo el sitio: encabezado, pie,
+ * botones y páginas genéricas (diseño aprobado, task-024). Se carga en todo el sitio.
+ *
+ * Variables: única lista de --dlr-* del proyecto, en :root y por categoría. Los colores
+ * de marca apuntan a la paleta global de Kadence (Apariencia → Personalizar → Colors),
+ * siempre con valor de respaldo: el cliente cambia la marca sin tocar este archivo.
+ * Correspondencia de ranuras en docs/configuracion-kadence.md.
+ *
+ * Regla para todos los CSS del tema: ningún valor suelto de color, tamaño de letra,
+ * sombra ni z-index en los componentes; todo con var(--dlr-*). Una variable propia de un
+ * componente se declara en su bloque BEM, no en :root.
+ *
+ * Breakpoints (mobile first, siempre min-width; CSS no admite variables en @media):
+ *   móvil  < 640px
+ *   tablet   640px – 1023px   →  @media (min-width: 640px)
+ *   desktop ≥ 1024px          →  @media (min-width: 1024px)
+ * Kadence cambia al encabezado móvil hasta 1024px: el encabezado de tablet es su
+ * "mobile header".
+ */
+
+:root {
+  /* Color: marca (paleta de Kadence). */
+  --dlr-color-acento: var(--global-palette1, #076be3);
+  --dlr-color-acento-hover: var(--global-palette2, #141414);
+  --dlr-color-texto: var(--global-palette3, #141414);
+  --dlr-color-oscuro: var(--global-palette4, #1d1d20); /* Encabezado y pie. */
+  --dlr-color-texto-secundario: var(--global-palette5, #5c5b57);
+  --dlr-color-texto-terciario: var(--global-palette6, #6f6e6a);
+  --dlr-color-borde: var(--global-palette7, #ebe9e4);
+  --dlr-color-fondo: var(--global-palette8, #f5f4f1); /* Fondo del sitio y de chips. */
+  --dlr-color-superficie: var(--global-palette9, #ffffff); /* Tarjetas. */
+  --dlr-color-sobre-acento: var(--global-palette9, #ffffff); /* Texto sobre acento u oscuro. */
+  --dlr-color-texto-cuerpo: #3d3c39; /* Párrafos largos (descripción del vehículo). */
+
+  /* Color: fijos del diseño (no son de la paleta de marca). */
+  --dlr-color-acento-claro: #6ba5fb; /* Títulos del pie, sobre oscuro. */
+  --dlr-color-menu: #b5b4b0; /* Enlaces del menú, sobre oscuro. */
+  --dlr-color-oscuro-hover: #2e2e32;
+  --dlr-color-oscuro-borde: #333337;
+  --dlr-color-pie-texto: #e4e3df;
+  --dlr-color-pie-texto-secundario: #a3a29e;
+  --dlr-color-velo: rgb(20 20 20 / 75%); /* Etiquetas sobre fotos. */
+  --dlr-color-control: rgb(255 255 255 / 92%); /* Botones sobre fotos. */
+
+  /* Color: marcas de terceros. WhatsApp más oscuro que #25D366 para que el ícono blanco
+     cumpla 3:1 (decisión del desarrollador, 07-oct-2026). */
+  --dlr-color-whatsapp: #128c7e;
+  --dlr-color-facebook: #1877f2;
+  --dlr-degradado-instagram: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+
+  /* Tipografía: la familia (Instrument Sans) se configura en Kadence. */
+  --dlr-texto-2xs: 0.75rem; /* 12px */
+  --dlr-texto-xs: 0.8125rem; /* 13px */
+  --dlr-texto-s: 0.875rem; /* 14px */
+  --dlr-texto-m: 0.9375rem; /* 15px */
+  --dlr-texto-base: 1rem; /* 16px */
+  --dlr-texto-l: 1.0625rem; /* 17px */
+  --dlr-texto-xl: 1.125rem; /* 18px */
+  --dlr-texto-2xl: 1.25rem; /* 20px */
+  --dlr-texto-titulo: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --dlr-texto-titulo-tarjeta: 1.1875rem; /* 19px, nombre en la tarjeta (desktop). */
+  --dlr-texto-precio-tarjeta: 1.375rem; /* 22px, precio en la tarjeta (desktop). */
+  --dlr-texto-titulo-pagina: 2rem; /* 32 / 40 / 48px, ver breakpoints abajo. */
+  --dlr-texto-titulo-ficha: 1.625rem; /* 26 / 30 / 34px. */
+  --dlr-texto-precio-ficha: 1.875rem; /* 30 / 32 / 36px. */
+  --dlr-texto-subtitulo-ficha: 1.125rem; /* 18 / 19 / 20px. */
+  --dlr-peso-normal: 400;
+  --dlr-peso-medio: 500;
+  --dlr-peso-fuerte: 600;
+  --dlr-tracking-titulo: -0.03em;
+  --dlr-tracking-cifra: -0.02em;
+  --dlr-tracking-etiqueta: 0.14em;
+  --dlr-interlineado: 1.5;
+
+  /* Espaciado. */
+  --dlr-espacio-xs: 0.25rem;
+  --dlr-espacio-s: 0.5rem;
+  --dlr-espacio-m: 1rem;
+  --dlr-espacio-l: 2rem;
+  --dlr-espacio-xl: 4rem;
+
+  /* Layout: márgenes de página 16 / 32 / 56px. */
+  --dlr-ancho-max: 1280px;
+  --dlr-ancho-lectura: 760px;
+  --dlr-margen-lateral: 1rem;
+  --dlr-area-tactil: 44px;
+
+  /* Radios. */
+  --dlr-radio-chip: 6px;
+  --dlr-radio-campo: 8px;
+  --dlr-radio-boton: 10px;
+  --dlr-radio-icono: 12px;
+  --dlr-radio-contenedor: 14px;
+  --dlr-radio-tarjeta: 16px;
+  --dlr-radio-pildora: 999px;
+
+  /* Sombras. */
+  --dlr-sombra-control: 0 2px 10px rgb(0 0 0 / 15%);
+  --dlr-sombra-tarjeta: 0 18px 40px -20px rgb(20 20 20 / 35%);
+  --dlr-sombra-flotante: 0 10px 24px -8px rgb(0 0 0 / 45%);
+  --dlr-sombra-barra: 0 -4px 16px rgb(0 0 0 / 6%);
+
+  /* Capas (z-index). */
+  --dlr-capa-barra: 90;
+  --dlr-capa-flotante: 95;
+
+  /* Movimiento y foco. */
+  --dlr-transicion: 150ms ease;
+  --dlr-transicion-lenta: 300ms ease;
+  --dlr-foco: 2px solid var(--dlr-color-acento);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --dlr-margen-lateral: 2rem;
+    --dlr-texto-titulo-pagina: 2.5rem;
+    --dlr-texto-titulo-ficha: 1.875rem;
+    --dlr-texto-precio-ficha: 2rem;
+    --dlr-texto-subtitulo-ficha: 1.1875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --dlr-margen-lateral: 3.5rem;
+    --dlr-texto-titulo-pagina: 3rem;
+    --dlr-texto-titulo-ficha: 2.125rem;
+    --dlr-texto-precio-ficha: 2.25rem;
+    --dlr-texto-subtitulo-ficha: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dlr-transicion: 0ms;
+    --dlr-transicion-lenta: 0ms;
+  }
+}
+
+/* Utilidades */
+
+/* Contenedor centrado con márgenes laterales. */
+.dlr-contenedor {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--dlr-ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--dlr-margen-lateral);
+}
+
+/* Visible solo para lectores de pantalla. */
+.dlr-solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visible para teclado en los componentes propios (accesibilidad AA). */
+[class^="dlr-"]:focus-visible,
+[class*=" dlr-"]:focus-visible,
+[class^="dlr-"] :focus-visible,
+[class*=" dlr-"] :focus-visible {
+  outline: var(--dlr-foco);
+  outline-offset: 2px;
+}
+
+/* Chip: dato corto con ícono (año, kilometraje). Lo usan la tarjeta y la ficha. */
+.dlr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--dlr-radio-chip);
+  background: var(--dlr-color-fondo);
+  color: var(--dlr-color-texto-secundario);
+  font-size: var(--dlr-texto-xs);
+  line-height: 1.3;
+}
+
+.dlr-chip .dlr-icono {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--dlr-color-acento);
+}
+
+/* Encabezado (Kadence: #masthead). Escritorio ≥ 1025px; tablet y móvil usan su encabezado
+   móvil, con el menú en línea en lugar de la hamburguesa. */
+
+.site-header {
+  --dlr-encabezado-padding: 12px;
+  --dlr-logo-alto: 34px;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    --dlr-encabezado-padding: 18px;
+    --dlr-logo-alto: 42px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header {
+    --dlr-encabezado-padding: 22px;
+    --dlr-logo-alto: 48px;
+  }
+}
+
+#masthead {
+  background: var(--dlr-color-oscuro);
+}
+
+.site-header .site-container,
+.site-footer .site-container {
+  max-width: var(--dlr-ancho-max);
+  padding-inline: var(--dlr-margen-lateral);
+}
+
+.site-header .site-main-header-inner-wrap {
+  min-height: 0;
+  padding-block: var(--dlr-encabezado-padding);
+  gap: var(--dlr-espacio-s);
+}
+
+/* Logo PNG transparente con letras blancas: solo funciona sobre fondo oscuro. */
+.site-header .site-branding a.brand img {
+  width: auto;
+  max-width: none;
+  height: var(--dlr-logo-alto);
+}
+
+/* Menú: píldoras. */
+.site-header .primary-menu-container > ul,
+.site-header .mobile-navigation ul.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.site-header .main-navigation .primary-menu-container > ul > li.menu-item > a,
+.site-header .mobile-navigation ul li.menu-item > a {
+  display: flex;
+  align-items: center;
+  min-height: var(--dlr-area-tactil);
+  padding: 12px 10px;
+  border: 0;
+  border-radius: var(--dlr-radio-pildora);
+  color: var(--dlr-color-menu);
+  font-size: var(--dlr-texto-xs);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--dlr-transicion), color var(--dlr-transicion);
+}
+
+.site-header .main-navigation .primary-menu-container > ul > li.menu-item > a:hover,
+.site-header .mobile-navigation ul li.menu-item > a:hover {
+  background: var(--dlr-color-oscuro-hover);
+  color: var(--dlr-color-sobre-acento);
+}
+
+/* Página actual: en móvil solo resalta el texto; desde tablet, píldora clara. */
+.site-header .main-navigation .primary-menu-container > ul > li.current-menu-item > a,
+.site-header .mobile-navigation ul li.current-menu-item > a {
+  color: var(--dlr-color-sobre-acento);
+  font-weight: var(--dlr-peso-fuerte);
+}
+
+@media (min-width: 640px) {
+  .site-header .primary-menu-container > ul,
+  .site-header .mobile-navigation ul.menu {
+    gap: 6px;
+  }
+
+  .site-header .main-navigation .primary-menu-container > ul > li.menu-item > a,
+  .site-header .mobile-navigation ul li.menu-item > a {
+    padding: 9px 16px;
+    font-size: var(--dlr-texto-s);
+  }
+
+  .site-header .main-navigation .primary-menu-container > ul > li.current-menu-item > a,
+  .site-header .mobile-navigation ul li.current-menu-item > a {
+    background: var(--dlr-color-fondo);
+    color: var(--dlr-color-texto);
+    font-weight: var(--dlr-peso-normal);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header .primary-menu-container > ul,
+  .site-header .mobile-navigation ul.menu {
+    gap: 8px;
+  }
+
+  .site-header .main-navigation .primary-menu-container > ul > li.menu-item > a,
+  .site-header .mobile-navigation ul li.menu-item > a {
+    padding: 10px 18px;
+    font-size: var(--dlr-texto-m);
+  }
+}
+
+/* Pie (Kadence: .site-footer) con [dlr_contacto], [dlr_redes] y [dlr_mapa] en sus widgets
+   y el copyright con [dlr_aviso_privacidad] en la fila inferior. */
+
+.site-footer {
+  --dlr-pie-padding-arriba: 44px;
+  --dlr-pie-padding-abajo: 20px;
+  --dlr-pie-separacion: 32px;
+  --dlr-pie-titulo-separacion: 14px;
+  --dlr-pie-copyright-margen: 36px;
+  --dlr-mapa-alto: 200px;
+
+  background: var(--dlr-color-oscuro);
+  color: var(--dlr-color-pie-texto);
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    --dlr-pie-padding-arriba: 56px;
+    --dlr-pie-padding-abajo: 28px;
+    --dlr-pie-titulo-separacion: 16px;
+    --dlr-pie-copyright-margen: 44px;
+    --dlr-mapa-alto: 220px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    --dlr-pie-padding-arriba: 64px;
+    --dlr-pie-padding-abajo: 32px;
+    --dlr-pie-separacion: 48px;
+    --dlr-pie-titulo-separacion: 18px;
+    --dlr-pie-copyright-margen: 56px;
+  }
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+/* Columnas: 1 (móvil), 2 con el mapa a todo el ancho abajo (tablet), 1 : 0.6 : 1.3 (desktop). */
+.site-footer .site-footer-row-container-inner .site-middle-footer-inner-wrap.site-footer-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dlr-pie-separacion);
+  padding-top: var(--dlr-pie-padding-arriba);
+  padding-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .site-footer .site-footer-row-container-inner .site-middle-footer-inner-wrap.site-footer-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .site-footer .site-middle-footer-inner-wrap .site-footer-section:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer .site-footer-row-container-inner .site-middle-footer-inner-wrap.site-footer-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1.3fr);
+    gap: var(--dlr-pie-separacion);
+  }
+
+  .site-footer .site-middle-footer-inner-wrap .site-footer-section:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+.site-footer .site-middle-footer-inner-wrap .widget {
+  margin-bottom: 0;
+}
+
+/* WordPress envuelve el shortcode del widget en <p>. */
+.site-footer .widget_block > p {
+  margin: 0;
+}
+
+/* Copyright. */
+.site-footer .site-bottom-footer-inner-wrap {
+  margin-top: var(--dlr-pie-copyright-margen);
+  padding-top: 20px;
+  padding-bottom: var(--dlr-pie-padding-abajo);
+  border-top: 1px solid var(--dlr-color-oscuro-borde);
+  color: var(--dlr-color-pie-texto-secundario);
+  font-size: var(--dlr-texto-xs);
+  text-align: center;
+}
+
+.site-footer .site-bottom-footer-inner-wrap a {
+  color: var(--dlr-color-pie-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* En móvil el flotante de WhatsApp tapa el final del pie: espacio extra (96px del diseño). */
+body:has(.dlr-whatsapp--flotante) .site-footer .site-bottom-footer-inner-wrap {
+  padding-bottom: 96px;
+}
+
+@media (min-width: 640px) {
+  .site-footer .site-bottom-footer-inner-wrap {
+    padding-top: 22px;
+    font-size: var(--dlr-texto-s);
+  }
+
+  body:has(.dlr-whatsapp--flotante) .site-footer .site-bottom-footer-inner-wrap {
+    padding-bottom: var(--dlr-pie-padding-abajo);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer .site-bottom-footer-inner-wrap {
+    padding-top: 24px;
+  }
+}
+
+/* Títulos de sección del pie: CONTACTO, SÍGUENOS, UBICACIÓN. */
+.dlr-contacto__titulo,
+.dlr-redes__titulo,
+.dlr-mapa__titulo {
+  margin: 0 0 var(--dlr-pie-titulo-separacion, var(--dlr-espacio-m));
+  color: var(--dlr-color-acento-claro);
+  font-size: var(--dlr-texto-2xs);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: var(--dlr-interlineado);
+  letter-spacing: var(--dlr-tracking-etiqueta);
+  text-transform: uppercase;
+}
+
+.dlr-contacto__datos {
+  font-size: var(--dlr-texto-m);
+  font-style: normal;
+  line-height: var(--dlr-interlineado);
+}
+
+.dlr-contacto__datos p {
+  margin: 0 0 10px;
+}
+
+.dlr-contacto__datos p:last-child {
+  margin-bottom: 0;
+}
+
+.dlr-contacto__telefono a {
+  color: var(--dlr-color-sobre-acento);
+  font-size: var(--dlr-texto-l);
+  font-weight: var(--dlr-peso-fuerte);
+  text-decoration: none;
+}
+
+.dlr-contacto__horario {
+  color: var(--dlr-color-pie-texto-secundario);
+}
+
+@media (min-width: 640px) {
+  .dlr-contacto__telefono a {
+    font-size: inherit;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dlr-contacto__datos {
+    font-size: var(--dlr-texto-base);
+  }
+
+  .dlr-contacto__datos p {
+    margin-bottom: 12px;
+  }
+}
+
+/* Redes: cuadros con el color de cada red. */
+.dlr-redes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dlr-redes__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--dlr-radio-icono);
+  background: var(--dlr-color-oscuro-hover);
+  color: var(--dlr-color-sobre-acento);
+  transition: transform var(--dlr-transicion);
+}
+
+.dlr-redes__enlace--instagram {
+  background: var(--dlr-degradado-instagram);
+}
+
+.dlr-redes__enlace--facebook {
+  background: var(--dlr-color-facebook);
+}
+
+.dlr-redes__enlace .dlr-icono {
+  width: 26px;
+  height: 26px;
+}
+
+.dlr-redes__enlace:hover {
+  color: var(--dlr-color-sobre-acento);
+  transform: scale(1.08);
+}
+
+/* Mapa: alto fijo (no salta al cargar) y botón "Abrir en Maps". */
+.dlr-mapa__marco {
+  position: relative;
+  overflow: hidden;
+  height: var(--dlr-mapa-alto, 220px);
+  border-radius: var(--dlr-radio-contenedor);
+  background: var(--dlr-color-oscuro-hover);
+}
+
+.dlr-mapa__marco iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.6);
+}
+
+.dlr-mapa__abrir {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dlr-espacio-xs);
+  min-height: var(--dlr-area-tactil);
+  padding: 0 14px;
+  border-radius: var(--dlr-radio-campo);
+  background: var(--dlr-color-superficie);
+  box-shadow: var(--dlr-sombra-control);
+  font-size: var(--dlr-texto-xs);
+  font-weight: var(--dlr-peso-fuerte);
+  text-decoration: none;
+}
+
+.site-footer .dlr-mapa__abrir,
+.site-footer .dlr-mapa__abrir:hover {
+  color: var(--dlr-color-texto);
+}
+
+@media (min-width: 640px) {
+  .dlr-mapa__abrir {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+/* Botones */
+
+.dlr-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dlr-espacio-s);
+  min-height: var(--dlr-area-tactil);
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--dlr-color-acento);
+  border-radius: var(--dlr-radio-boton);
+  background: var(--dlr-color-acento);
+  color: var(--dlr-color-sobre-acento);
+  font: inherit;
+  font-size: var(--dlr-texto-m);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dlr-transicion), border-color var(--dlr-transicion), color var(--dlr-transicion);
+}
+
+.dlr-boton:hover {
+  border-color: var(--dlr-color-acento-hover);
+  background: var(--dlr-color-acento-hover);
+  color: var(--dlr-color-sobre-acento);
+}
+
+/* Secundario: blanco con borde; al pasar el cursor, oscuro (como "Volver al catálogo"). */
+.dlr-boton--secundario {
+  border-color: var(--dlr-color-borde);
+  background: var(--dlr-color-superficie);
+  color: var(--dlr-color-texto);
+}
+
+/* Páginas genéricas de WordPress (Aviso de Privacidad): título grande y el contenido en
+   una tarjeta blanca con ancho de lectura. */
+
+.page:not(.home) .hero-container.site-container,
+.page:not(.home) .content-container.site-container {
+  max-width: calc(var(--dlr-ancho-lectura) + 2 * var(--dlr-margen-lateral));
+  padding-inline: var(--dlr-margen-lateral);
+}
+
+.page:not(.home) .entry-hero.page-hero-section .entry-header {
+  min-height: 0;
+  padding-top: 32px;
+}
+
+.page:not(.home) .entry-hero .entry-title {
+  margin: 0;
+  font-size: var(--dlr-texto-titulo-pagina);
+  font-weight: var(--dlr-peso-fuerte);
+  line-height: 1.1;
+  letter-spacing: var(--dlr-tracking-titulo);
+}
+
+.page:not(.home) .content-area {
+  margin-top: 18px;
+  margin-bottom: 64px;
+}
+
+.page:not(.home) .entry.content-bg {
+  border: 1px solid var(--dlr-color-borde);
+  border-radius: var(--dlr-radio-tarjeta);
+  box-shadow: none;
+}
+
+.page:not(.home) .entry-content-wrap {
+  padding: 20px;
+}
+
+@media (min-width: 640px) {
+  .page:not(.home) .entry-hero.page-hero-section .entry-header {
+    padding-top: 56px;
+  }
+
+  .page:not(.home) .content-area {
+    margin-top: 24px;
+    margin-bottom: 88px;
+  }
+
+  .page:not(.home) .entry-content-wrap {
+    padding: 24px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page:not(.home) .entry-hero.page-hero-section .entry-header {
+    padding-top: 72px;
+  }
+
+  .page:not(.home) .content-area {
+    margin-top: 28px;
+    margin-bottom: 104px;
+  }
+
+  .page:not(.home) .entry-content-wrap {
+    padding: 28px 32px;
+  }
+}

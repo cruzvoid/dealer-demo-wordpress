@@ -1,0 +1,5 @@
+.git
+*.md
+composer.*
+phpcs.xml.dist
+.DS_Store
